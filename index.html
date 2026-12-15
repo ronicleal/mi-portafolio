@@ -1,0 +1,136 @@
+<!-- La estructura principal de tu web -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronic Leal | Desarrollador Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/proyectos.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!--1. Barra de Navegación-->
+    <header class="header">
+        <nav class="nav">
+            <!-- LOGO TIPO MONOGRAMA EN CÓDIGO -->
+            <a href="#inicio" class="logo" aria-label="Inicio Ronic Leal">
+                <span class="logo-simbolo">&lt;</span>RL<span class="logo-simbolo">/&gt;</span>
+            </a>
+
+            <!-- BOTÓN MENÚ MÓVIL (Solo visible en pantallas pequeñas) -->
+            <button id="btn-menu-movil" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- ENLACES DE NAVEGACIÓN -->
+            <div id="nav-menu" class="nav-contenedor">
+                <ul class="nav-links">
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#habilidades">Tecnologías</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+
+                <div class="nav-acciones">
+                    <a href="https://www.linkedin.com/in/ronic-a-leal-perez-15984b300/" target="_blank" rel="noopener noreferrer"
+                        class="nav-social" aria-label="LinkedIn">
+                        LinkedIn
+                    </a>
+                    <a href="assets/doc/CV Actualiazado.pdf" download class="btn-nav-cv">
+                        CV ↓
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!--2. Portada (Hero)-->
+        <section id="inicio" class="hero">
+            <div class="hero-texto">
+                <div class="badge-disponible">
+                    <span class="punto-verde"></span> Disponible para trabajar
+                </div>
+                <p class="saludo">> Bienvenido a mi portafolio de proyectos...</p>
+                <h1>Ronic Leal</h1>
+                <h2>Desarrollador Web Full-Stack </h2>
+                <p class="descripcion">
+                    Egresado de Desarrollo de Aplicaciones Web (DAW). Diseño y construyo plataformas web completas,
+                    seguras y accesibles —desde bases de datos relacionales con aislamiento de seguridad hasta
+                    interfaces modernas centradas en el usuario.
+                </p>
+                <div class="hero-botones">
+                    <a href="#proyectos" class="btn-primario">Ver Proyectos</a>
+                    <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer"
+                        class="btn-secundario">GitHub</a>
+                </div>
+            </div>
+
+            <div class="hero-imagen-wrapper">
+                <img src="assets/img/foto_perfil.jpeg" alt="Foto de Tu Nombre" class="hero-foto">
+            </div>
+        </section>
+
+        <!--3. Sección de proyectos-->
+        <section id="proyectos" class="proyectos">
+            <h2>Mis proyectos</h2>
+            <p>Una selección de trabajos de mi formación y proyectos personales.</p>
+
+            <!-- Este contenedor empieza VACÍO. JavaScript lo llenará automáticamente -->
+            <div id="contenedor-proyectos" class="grid-proyectos"></div>
+        </section>
+
+        <!-- 4. HABILIDADES / STACK -->
+        <section id="habilidades" class="habilidades">
+            <h2>Tecnologías</h2>
+            <ul class="lista-skills">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript (ES6+)</li>
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Tailwind CSS</li>
+                <li>Java EE (Servlets/JSP)</li>
+                <li>MySQL & PostgreSQL</li>
+                <li>Supabase</li>
+                <li>Git & GitHub</li>
+                <li>Python 3.0</li>
+            </ul>
+        </section>
+    </main>
+
+    <!--Pie y página de contacto-->
+    <footer id="contacto" class="footer">
+        <h2>¿Hablamos?</h2>
+        <p>Estoy buscando mi primera oportunidad como desarrollador web.</p>
+        <div class="contacto-acciones">
+            <a href="mailto:ronicleal13@gmail.com" class="btn-primario">Enviar correo</a>
+
+            <button id="btn-copiar-email" class="btn-secundario" data-email="ronicleal13@gmail.com">
+                Copiar email
+            </button>
+        </div>
+        <p class="copyright">© 2027 Ronic Leal. Construido con HTML, CSS y JS puro.</p>
+    </footer>
+
+    <dialog id="modal-proyecto" class="modal">
+        <div class="modal-contenido">
+            <button id="cerrar-modal" class="btn-cerrar" aria-label="Cerrar ventana">&times;</button>
+            <div id="modal-cuerpo">
+
+            </div>
+        </div>
+    </dialog>
+</body>
+
+</html>

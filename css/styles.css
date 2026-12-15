@@ -1,0 +1,589 @@
+/* Todos tus estilos visuales */
+:root {
+    --bg-principal: #0f172a;
+    --bg-tarjeta : #1e293b;
+    --texto-principal: #f8fafc;
+    --texto-secundario: #94a3b8;
+    --acento: #38bdf8;
+    --acento-hover: #0284c7;
+    --borde: #334155;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Fundamental: hace que el padding no deforme el ancho de las cajas */
+}
+
+html {
+    scroll-behavior: smooth; /* Hace que al hacer clic en el menú, el desplazamiento sea suave */
+}
+
+body{
+    font-family: 'Inter', sytem-ui, sans-serif;
+    background-color: var(--bg-principal);
+    /* Sutil patrón de puntos radiales en el fondo */
+    background-image: radial-gradient(rgba(56, 189, 248, 0.12 ) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+
+/* 2. NAVEGACIÓN (FLEXBOX) */
+.header {
+    position: sticky; /* Se queda pegado arriba al hacer scroll */
+    top: 0;
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px); /* Efecto cristal esmerilado */
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    z-index: 100;
+}
+
+.nav{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: translateY(-1px);
+}
+
+.logo-simbolo {
+  color: var(--acento);
+  font-weight: 500;
+}
+
+/* CONTENEDOR DE ENLACES Y ACCIONES */
+.nav-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a{
+    position: relative;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover{
+    color: var(--texto-principal);
+}
+
+/* Línea animada debajo de cada enlace al pasar el ratón */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--acento);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-acciones {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--borde);
+}
+
+
+.nav-social {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-social:hover {
+  color: var(--acento);
+}
+
+.btn-nav-cv {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--acento);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-nav-cv:hover {
+  background-color: var(--acento);
+  color: var(--bg-principal);
+}
+
+/* BOTÓN HAMBURGUESA (OCULTO EN ESCRITORIO) */
+.btn-hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-hamburguesa span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--texto-principal);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* 3. ESTRUCTURA GENERAL DE SECCIONES */
+main, .footer{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+section{
+    padding: 5rem 0;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* 4. PORTADA (HERO) */
+.hero{
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 3rem;
+}
+
+.badge-disponible{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;   
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+
+}
+
+.punto-verde{
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulso 2s infinite;
+}
+
+@keyframes pulso{
+    0%, 100% { opacity: 1; transform: scale(1);}
+    50% {opacity: 0.5; transform: scale(1.2);}
+}
+
+.saludo{
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--acento);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.hero h1{
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Tamaño fluido: se adapta solo entre móvil y PC */
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #ffffff, #94a3b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero h2{
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    color: var(--texto-secundario);
+    margin-bottom: 1.5rem;
+}
+
+.descripcion{
+    max-width: 600px;
+    color: var(--texto-secundario);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.hero-botones, .tarjeta-enlaces {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+}
+
+.hero-imagen-wrapper{
+    position: relative;
+    max-width: 320px;
+    justify-self: center;
+}
+
+.hero-foto {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Mantiene la foto perfectamente cuadrada */
+  object-fit: cover;
+  border-radius: 1.25rem;
+  border: 2px solid var(--borde);
+  box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.25); /* Sombra azulada sutil */
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-foto:hover {
+  transform: translateY(-4px);
+  border-color: var(--acento);
+}
+
+
+/* BOTONES REUTILIZABLES */
+.btn-primario, .btn-secundario{
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.btn-primario {
+    background-color: var(--acento);
+    color: var(--bg-principal)
+}
+
+.btn-primario:hover{
+    background-color: var(--acento-hover);
+    color: var(--texto-principal)
+}
+
+.btn-secundario{
+    border: 1px solid var(--borde);
+    color: var(--texto-principal);
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-secundario:hover{
+    border-color: var(--acento);
+    color: var(--acento)
+}
+
+/* 5. CUADRÍCULA DE PROYECTOS (LA MAGIA DE CSS GRID) */
+.grid-proyectos{
+    margin-top: 2.5rem;
+    display: grid;
+    /* Crea tantas columnas de mínimo 300px como quepan en pantalla */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta-proyecto {
+    background-color: var(--bg-tajeta);
+    border: 1px solid var(--borde);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-proyecto:hover{
+    transform: translateY(-5px); /* Pequeña elevación al pasar el ratón */
+    border-color: var(--acento);
+}
+
+.tarjeta-img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center; 
+    transition: transform 0.4s ease;
+}
+
+
+.tarjeta-img-wrapper {
+    overflow: hidden;
+    border-bottom: 1px solid var(--borde);
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-color: #0b1120; /* Fondo oscuro por si sobran bordes a los lados */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tarjeta-contenido{
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Hace que todas las tarjetas tengan la misma altura */
+}
+
+.tarjeta-contenido h3{
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.tarjeta-contenido p{
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Empuja las etiquetas y botones hacia abajo para que queden alineados */
+}
+
+.tarjeta-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag{
+    font-family: 'JetBrains Mono', monospace;
+    background-color: rgba(56, 189, 248, 0.1);
+    color: var(--acento);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+
+/* 6. HABILIDADES Y FOOTER */
+.lista-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.lista-skills li{
+    background-color: var(--bg-tajeta);
+    border: 1px solid var(--borde);
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.footer {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    border-top: 1px solid var(--borde);
+}
+
+.footer p{
+    color: var(--texto-secundario);
+    margin-bottom: 1.5rem;
+
+}
+
+.copyright{
+    margin-top: 3rem;
+    font-size: 0.85rem;
+}
+
+
+.modal{
+    margin: auto;
+    border: 1px solid;
+    border-radius: 1rem;
+    background-color: var(--bg-tajeta);
+    color: var(--texto-principal);
+    max-width: 700px;
+    width: 90%;
+    padding: 0;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Fondo oscuro detrás de la modal */
+.modal::backdrop {
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+/* Animación suave al abrir */
+.modal[open]{
+    animation: aparecer 0.25s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-contenido {
+    position: relative;
+    padding: 2rem;
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--bg-principal);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cerrar:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* Contenido interno de la modal */
+.modal-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--borde);
+}
+
+.modal-seccion {
+  margin: 1.25rem 0;
+}
+
+.modal-seccion h4 {
+  color: var(--acento);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.modal-lista {
+  padding-left: 1.25rem;
+  color: var(--texto-secundario);
+}
+
+.modal-lista li {
+  margin-bottom: 0.35rem;
+}
+
+
+/* En pantallas pequeñas (móvil/tablet), ponemos la foto arriba y el texto abajo */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 3rem;
+  }
+
+  .hero-imagen-wrapper {
+    order: -1; /* Sube la foto encima del texto en móviles */
+    max-width: 220px;
+  }
+
+  .hero-botones {
+    justify-content: center;
+  }
+}
+
+
+/* ADAPTACIÓN RESPONSIVE PARA MÓVILES */
+@media (max-width: 768px) {
+  .btn-hamburguesa {
+    display: flex;
+  }
+
+  .nav-contenedor {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-tarjeta);
+    border-bottom: 1px solid var(--borde);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    display: none; /* Oculto por defecto en móvil */
+  }
+
+  .nav-contenedor.activo {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .nav-acciones {
+    border-left: none;
+    border-top: 1px solid var(--borde);
+    padding-left: 0;
+    padding-top: 1rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
